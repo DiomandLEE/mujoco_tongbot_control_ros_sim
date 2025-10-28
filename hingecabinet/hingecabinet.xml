@@ -1,0 +1,14 @@
+<mujoco model="cabinet_scene">
+    <!-- 这里面就是汇总asset和body，然后如果引用的是两个文件，那么也会在这里对两个文件内的body进行一些关联处理 -->
+    <compiler angle="radian"/>
+    <include file="../hingecabinet/hingecabinet_asset.xml"/>
+
+    <worldbody>
+
+        <body pos="0 0 0">
+            <include file="../hingecabinet/hingecabinet_body.xml"/>
+        </body>
+
+    </worldbody>
+
+</mujoco>

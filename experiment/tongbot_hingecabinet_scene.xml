@@ -1,0 +1,74 @@
+<mujoco model="tongbot hingecabinet scene">
+    <compiler angle="radian" inertiafromgeom="auto" inertiagrouprange="4 4"/>  <!--这个是在furniture_sim中找到的代码，加了这个之后，在weld约束应用方面，好使很多 inertiafromgeom="auto" inertiagrouprange="4 4" -->
+    <size njmax="500" nconmax="100" />
+    <option integrator="implicit"/>
+    <include file="../tongbot/tongbot_asset.xml"/>
+    <include file="../hingecabinet/hingecabinet_asset.xml"/>
+    <include file="../humanoid/humanoid_asset.xml"/>
+
+    <statistic center="0.3 0 0.45" extent="0.8" meansize="0.05"/>
+
+    <!-- 提高亮度：增大 <headlight> 的 diffuse 和 ambient -->
+    <visual>
+        <headlight diffuse="0.8 0.8 0.8" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="120" elevation="-20"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+        markrgb="0.8 0.8 0.8" width="300" height="300"/>
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    </asset>
+
+    <asset>
+        <!-- 纹理定义 -->
+        <texture name="floor_metal" type="2d" height="300" width="300" file="../common/textures/metal1.png"
+            mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8"/>
+
+        <!-- 材质定义 为了材质不反光：将地面材质的 reflectance 设置为 0，并可适当调整 specular 和 shininess-->
+        <material name="floor_metal" texture="floor_metal" texrepeat="5 5" reflectance="0.0" texuniform="true"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 1.5" directional="true"/>
+        <geom name="floor" size="0 0 0.05" type="plane" material="floor_metal"/>
+
+        <!-- 坐标原点 site，白色小球 -->
+        <site name="origin" pos="0 0 0" size="0.02" rgba="1 1 1 1" type="sphere"/>
+        <!-- X轴，红色 -->
+        <site name="x_axis" pos="0.1 0 0" size="0.1 0.02 0.02" rgba="1 0 0 1" type="ellipsoid"/>
+        <!-- Y轴，绿色 -->
+        <site name="y_axis" pos="0 0.1 0" size="0.02 0.1 0.02" rgba="0 1 0 1" type="ellipsoid"/>
+        <!-- Z轴，蓝色 -->
+        <site name="z_axis" pos="0 0 0.1" size="0.02 0.02 0.1" rgba="0 0 1 1" type="ellipsoid"/>
+
+        <!-- for tongbot -->
+        <body pos="0 0 0">
+            <include file="../tongbot/tongbot_body.xml"/>
+        </body>
+        <!-- for hingecabinet -->
+        <body pos="0 0 0">
+            <include file="../hingecabinet/hingecabinet_body.xml"/>
+        </body>
+        <!-- for humanoid -->
+        <body pos="0 0 0">
+            <include file="../humanoid/humanoid_body.xml"/>
+        </body>
+    </worldbody>
+
+    <equality>
+        <weld name="grasp_constraint" site1="handle_grasp_site"
+          site2="bracelet_grasp_site" active="false"
+        />
+    </equality>
+
+    <!-- <equality>
+        <weld name="grasp_constraint" body1="bottom_right_handle" body2="bracelet_link"
+              relpose="0 0 0.25 1 0 0 0" active="false"/>
+    </equality> -->
+    <!-- 这个relpose是body2相对于body1的位姿，四元数是wxyz的顺序 -->
+
+    <!-- 这个是如何使用焊点约束，来模拟大夹持力的抓取，比如在操作铰接式物体的时候，如果仅仅模拟夹爪，很大可能会滑落 -->
+</mujoco>

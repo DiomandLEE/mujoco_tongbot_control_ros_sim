@@ -1,0 +1,50 @@
+<mujocoinclude>
+    <!-- 只存放body标签，可以是刚体含有质量，惯性，碰撞可视化，也可以只是类似urdf里一个空link.四元数是wxyz顺序 -->
+    <body name="cabinet">
+        <body name="cabinet_base_link" pos="2.04313248 1.25548374 0.0" quat="0.004 0 0 1.0"> <!-- 3.134 -->
+            <inertial pos="0.194178515040246 0.584999999999999 1.21348104180704" mass="29.4" diaginertia="26.6 22.9 5.72" />
+            <geom material="M_hinge_wood" type="mesh" mesh="cabinet_base_link" contype="0" conaffinity="1" group="1" rgba="1 1 1 1" />
+            <body name="cabinet_plane_link" pos="0.3 0.59 0.96">
+                <geom material="M_hinge_wood" type="box" size="0.22 0.5 0.005" pos="0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+            </body>
+            <body name="top_left_door_link" pos="0.5745 0.0305 1.99">
+                <geom material="M_hinge_wood" type="mesh" mesh="top_left_door_link" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+            </body>
+            <body name="top_left_handle" pos="0.585 0.5375 2.2715">
+                <geom type="mesh" mesh="top_left_handle" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+            </body>
+            <body name="top_right_door_link" pos="0.5745 1.1395 1.99">
+                <geom material="M_hinge_wood" type="mesh" mesh="top_right_door_link" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+            </body>
+            <body name="top_right_handle" pos="0.585 0.6325 2.2715">
+                <geom type="mesh" mesh="top_right_handle" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+            </body>
+            <!-- bottom left and right door -->
+            <body name="bottom_left_door_link" pos="0.5745 0.0305 0.085">
+                <inertial pos="-0.00450034302806168 0.274520924711771 0.919930632103056"  mass="2.06165" diaginertia="0.635207 0.581378 0.0539678" />
+                <joint name="cabinet_bottom_left_door_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 0" />
+                <geom material="M_hinge_wood" type="mesh" mesh="bottom_left_door_link" pos="0 0 0" contype="1" conaffinity="1" group="1" rgba="1 1 1 1" />
+            </body>
+            <body name="cabinet_bottom_right_door_link" pos="0.5745 1.1395 0.085">
+                <inertial pos="-0.00450034302806168 0.274520924711771 0.919930632103056"  mass="0.0206165" diaginertia="0.00635207 0.00581378 0.000539678" />
+                <joint name="cabinet_bottom_right_door_joint" pos="0 0 0" axis="0 0 1" damping="0.2" frictionloss="0.2" armature=".001" limited="true" range="0 3.14" />
+                <geom material="M_hinge_wood" type="mesh" mesh="bottom_right_door_link" contype="1" conaffinity="1" group="1" rgba="1 1 1 1" />
+                <!-- <geom pos="0.1005 -0.507 1.0515" size="0.011 0.009 0.035" type="box"/> -->
+                <geom pos="0.046 -0.507 1.0515" euler="0 1.57 0" size="0.009 0.046 0.02" type="cylinder"/>
+                <body name="bottom_right_handle" pos="0.105 -0.507 1.0515" euler="-1.57 1.57 0">
+                <site name="origin2" pos="0 0 0" size="0.02" rgba="1 1 1 1" type="sphere"/>
+                    <!-- X轴，红色 -->
+                    <site name="x2_axis" pos="0.1 0 0" size="0.1 0.02 0.02" rgba="1 0 0 1" type="ellipsoid"/>
+                    <!-- Y轴，绿色 -->
+                    <site name="y2_axis" pos="0 0.1 0" size="0.02 0.1 0.02" rgba="0 1 0 1" type="ellipsoid"/>
+                    <!-- Z轴，蓝色 -->
+                    <site name="z2_axis" pos="0 0 0.1" size="0.02 0.02 0.1" rgba="0 0 1 1" type="ellipsoid"/>
+
+
+                    <geom pos="0 0 0" size="0.011 0.009 0.035" type="box"/>
+                    <site name="handle_grasp_site" pos="0.0 0 0.1" size="0.01" rgba="1 0 1 1"/>
+                </body>
+            </body>
+        </body>
+    </body>
+</mujocoinclude>

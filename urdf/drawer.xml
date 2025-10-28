@@ -1,0 +1,28 @@
+<mujoco model="robot_drawer">
+    <compiler angle="radian" />
+    <size njmax="500" nconmax="100" />
+    <worldbody>
+        <geom size="0.181 0.1805 0.0755" pos="0 0 -0.076" type="box" contype="0" conaffinity="0" group="1" rgba="0.6 0.6 0.6 1" />
+        <geom size="0.181 0.1805 0.076" pos="0 0 -0.076" type="box" rgba="0.6 0.6 0.6 1" />
+        <geom size="0.0065 0.051 0.003" pos="0.1875 0 -0.076" type="box" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" />
+        <geom size="0.0065 0.051 0.003" pos="0.1875 0 -0.076" type="box" rgba="0.4 0.4 0.4 1" />
+        <geom size="0.191 0.009 0.1725" pos="-0.02 -0.2095 0" type="box" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+        <geom size="0.191 0.009 0.1725" pos="-0.02 -0.2095 0" type="box" rgba="1 1 1 1" />
+        <geom size="0.191 0.009 0.1725" pos="-0.02 0.2095 0" type="box" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+        <geom size="0.191 0.009 0.1725" pos="-0.02 0.2095 0" type="box" rgba="1 1 1 1" />
+        <geom size="0.191 0.2185 0.009" pos="-0.02 0 -0.1815" type="box" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+        <geom size="0.191 0.2185 0.009" pos="-0.02 0 -0.1815" type="box" rgba="1 1 1 1" />
+        <geom size="0.191 0.2185 0.009" pos="-0.02 0 0.1815" type="box" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+        <geom size="0.191 0.2185 0.009" pos="-0.02 0 0.1815" type="box" rgba="1 1 1 1" />
+        <geom size="0.009 0.2185 0.1905" pos="-0.21 0 0" type="box" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+        <geom size="0.009 0.2185 0.1905" pos="-0.21 0 0" type="box" rgba="1 1 1 1" />
+        <body name="drawer_drawer1" pos="0 0 0">
+            <inertial pos="0.0625 0 0.0253333" quat="0 0.648605 0 0.761125" mass="0.15" diaginertia="0.0143164 0.0125679 0.0112835" />
+            <joint name="drawer_base_drawer1_joint" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.23" damping="1" frictionloss="1" />
+            <geom size="0.181 0.1805 0.0755" pos="0 0 0.076" type="box" contype="0" conaffinity="0" group="1" rgba="0.6 0.6 0.6 1" />
+            <geom size="0.181 0.1805 0.076" pos="0 0 0.076" type="box" rgba="0.6 0.6 0.6 1" />
+            <geom size="0.0065 0.051 0.003" pos="0.1875 0 0.076" type="box" contype="0" conaffinity="0" group="1" rgba="0.4 0.4 0.4 1" />
+            <geom size="0.0065 0.051 0.003" pos="0.1875 0 0.076" type="box" rgba="0.4 0.4 0.4 1" />
+        </body>
+    </worldbody>
+</mujoco>

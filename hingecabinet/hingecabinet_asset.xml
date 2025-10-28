@@ -1,0 +1,43 @@
+<mujocoinclude>
+    <!-- 这里就是存储mesh路径，纹理定义，以及一些接触定义 -->
+    <compiler angle="radian"/> <!-- inertiafromgeom="auto" inertiagrouprange="4 4"  -->
+
+    <asset>
+        <mesh name="cabinet_base_link" file="../meshes/furniture_meshes/cabinet_meshes/base_link.STL" />
+        <mesh name="top_left_door_link" file="../meshes/furniture_meshes/cabinet_meshes/top_left_door_link.STL" />
+        <mesh name="top_left_handle" file="../meshes/furniture_meshes/cabinet_meshes/top_left_handle.STL" />
+        <mesh name="top_right_door_link" file="../meshes/furniture_meshes/cabinet_meshes/top_right_door_link.STL" />
+        <mesh name="top_right_handle" file="../meshes/furniture_meshes/cabinet_meshes/top_right_handle.STL" />
+        <mesh name="bottom_left_door_link" file="../meshes/furniture_meshes/cabinet_meshes/bottom_left_door_link.STL" scale="1 0.995 1"/>
+        <mesh name="bottom_left_handle" file="../meshes/furniture_meshes/cabinet_meshes/bottom_left_handle.STL" />
+        <mesh name="bottom_right_door_link" file="../meshes/furniture_meshes/cabinet_meshes/bottom_right_door_link.STL" />
+        <mesh name="bottom_right_handle" file="../meshes/furniture_meshes/cabinet_meshes/bottom_right_handle.STL" />
+    </asset>
+
+    <asset>
+        <!-- 纹理定义 -->
+        <texture name="T_hinge_wood" type="cube" height="1" width="1" file="../common/textures/wood0.png"/>
+        <texture name="T_hinge_metal" type="cube" height="1" width="1" file="../common/textures/metal0.png"/>
+
+        <!-- 材质定义 -->
+        <material name="M_hinge_wood" texture="T_hinge_wood" texrepeat="3 3" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="M_hinge_metal" texture="T_hinge_metal" texrepeat="3 3" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="M_hinge_blue" texture="T_hinge_wood" rgba="1 1 1 1" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="hinge_collision_blue" rgba="0.3 0.3 1.0 0.5" shininess="0" specular="0"/>
+    </asset>
+
+    <contact>
+        <!-- 排除base_link和柜门的碰撞 -->
+        <exclude body1="cabinet_base_link" body2="bottom_left_door_link"/>
+        <exclude body1="cabinet_base_link" body2="cabinet_bottom_right_door_link"/>
+
+        <!-- 排除两个柜门之间的碰撞 -->
+        <exclude body1="bottom_left_door_link" body2="cabinet_bottom_right_door_link"/>
+    </contact>
+
+    <!-- <actuator>
+        <position name="bottom_left_door_joint_motor" joint="cabinet_bottom_left_door_joint" ctrlrange="-3 3" ctrllimited="true" gear="1" />
+        <position name="bottom_right_door_joint_motor" joint="cabinet_bottom_right_door_joint" ctrlrange="-5 5" ctrllimited="true" gear="1" />
+    </actuator> -->
+
+</mujocoinclude>

@@ -1,0 +1,99 @@
+<mujoco model="scence_cabinet">
+    <compiler angle="radian" meshdir="/home/diamondlee/VKC-Planner/catkin_ws/src/vkc-planner-ros/vkc_core/20250124Urdf/env_description/tieta_env/assets/interactive/closet/meshes/" />
+    <size njmax="500" nconmax="100" />
+    <asset>
+        <mesh name="cabinet_base_link" file="base_link.STL" />
+        <mesh name="base_link1" file="base_link.STL" scale="0.65 1 1" />
+        <mesh name="top_left_door_link" file="top_left_door_link.STL" />
+        <mesh name="top_left_handle" file="top_left_handle.STL" />
+        <mesh name="top_right_door_link" file="top_right_door_link.STL" />
+        <mesh name="top_right_door_link1" file="top_right_door_link.STL" scale="3 1 1.1" />
+        <mesh name="top_right_handle" file="top_right_handle.STL" />
+        <mesh name="bottom_left_door_link" file="bottom_left_door_link.STL" scale="1 0.995 1"/>
+        <mesh name="bottom_left_door_link1" file="bottom_left_door_link.STL" scale="1 1.1 1" />
+        <mesh name="bottom_left_handle" file="bottom_left_handle.STL" />
+        <mesh name="bottom_left_handle1" file="bottom_left_handle.STL" scale="4 3 3" />
+        <mesh name="bottom_right_door_link" file="bottom_right_door_link.STL" />
+        <mesh name="bottom_right_door_link1" file="bottom_right_door_link.STL" scale="3 1.5 1" />
+        <mesh name="bottom_right_handle" file="bottom_right_handle.STL" />
+        <mesh name="bottom_right_handle1" file="bottom_right_handle.STL" scale="4 3 3" />
+    </asset>
+    <asset>
+        <!-- 纹理定义 -->
+        <texture name="T_hinge_wood" type="cube" height="1" width="1" file="common/textures/wood0.png"/>
+        <texture name="T_hinge_metal" type="cube" height="1" width="1" file="common/textures/metal0.png"/>
+
+        <!-- 材质定义 -->
+        <material name="M_hinge_wood" texture="T_hinge_wood" texrepeat="3 3" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="M_hinge_metal" texture="T_hinge_metal" texrepeat="3 3" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="M_hinge_blue" texture="T_hinge_wood" rgba="1 1 1 1" reflectance="0.7" shininess=".4" texuniform="false"/>
+        <material name="hinge_collision_blue" rgba="0.3 0.3 1.0 0.5" shininess="0" specular="0"/>
+    </asset>
+    <worldbody>
+        <!-- 坐标原点 site，白色小球 -->
+        <site name="origin" pos="0 0 0" size="0.02" rgba="1 1 1 1" type="sphere"/>
+        <!-- X轴，红色 -->
+        <site name="x_axis" pos="0.1 0 0" size="0.1 0.02 0.02" rgba="1 0 0 1" type="ellipsoid"/>
+        <!-- Y轴，绿色 -->
+        <site name="y_axis" pos="0 0.1 0" size="0.02 0.1 0.02" rgba="0 1 0 1" type="ellipsoid"/>
+        <!-- Z轴，蓝色 -->
+        <site name="z_axis" pos="0 0 0.1" size="0.02 0.02 0.1" rgba="0 0 1 1" type="ellipsoid"/>
+
+        <body name="cabinet">
+            <body name="cabinet_base_link" pos="2.04313248 1.25548374 0.0" quat="0.004 0 0 1.0">
+                <inertial pos="0.194178515040246 0.584999999999999 1.21348104180704" mass="29.4" diaginertia="26.6 22.9 5.72" />
+                <geom material="M_hinge_wood" type="mesh" mesh="cabinet_base_link" contype="0" conaffinity="1" group="1" rgba="1 1 1 1" />
+                <body name="cabinet_plane_link" pos="0.3 0.59 0.96">
+                    <geom material="M_hinge_wood" type="box" size="0.22 0.5 0.005" pos="0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="top_left_door_link" pos="0.5745 0.0305 1.99">
+                    <geom material="M_hinge_wood" type="mesh" mesh="top_left_door_link" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="top_left_handle" pos="0.585 0.5375 2.2715">
+                    <geom type="mesh" mesh="top_left_handle" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="top_right_door_link" pos="0.5745 1.1395 1.99">
+                    <geom material="M_hinge_wood" type="mesh" mesh="top_right_door_link" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="top_right_handle" pos="0.585 0.6325 2.2715">
+                    <geom type="mesh" mesh="top_right_handle" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="bottom_left_door_link" pos="0.5745 0.0305 0.085">
+                    <inertial pos="-0.00450034302806168 0.274520924711771 0.919930632103056"  mass="2.06165" diaginertia="0.635207 0.581378 0.0539678" />
+                    <joint name="cabinet_bottom_left_door_joint" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 0" />
+                    <geom material="M_hinge_wood" type="mesh" mesh="bottom_left_door_link" pos="0 0 0" contype="1" conaffinity="1" group="1" rgba="1 1 1 1" />
+                </body>
+                <body name="cabinet_bottom_right_door_link" pos="0.5745 1.1395 0.085">
+                    <inertial pos="-0.00450034302806168 0.274520924711771 0.919930632103056"  mass="0.0206165" diaginertia="0.00635207 0.00581378 0.000539678" />
+                    <joint name="cabinet_bottom_right_door_joint" pos="0 0 0" axis="0 0 1" damping="0.2" frictionloss="0.2" armature=".001" limited="true" range="0 3.14" />
+                    <geom material="M_hinge_wood" type="mesh" mesh="bottom_right_door_link" contype="1" conaffinity="1" group="1" rgba="1 1 1 1" />
+                    <!-- <geom type="mesh" mesh="bottom_right_door_link1" pos="0 0.1 0" rgba="1 1 1 1" /> -->
+                    <!-- <geom type="mesh" mesh="bottom_right_handle" pos="0.0105 -0.507 1.0515" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" /> -->
+                    <!-- <geom type="mesh" mesh="bottom_right_handle1" pos="0.0105 -0.507 1.0515" rgba="1 1 1 1" /> -->
+                    <geom pos="0.1005 -0.507 1.0515" size="0.011 0.009 0.035" type="box"/>
+                    <geom pos="0.046 -0.507 1.0515" euler="0 1.57 0" size="0.009 0.046 0.02" type="cylinder"/>
+                    <!-- <body name="bottom_right_handle" pos="0.0105 -0.507 1.0515">
+                        <geom pos="0 0 0" size="0.011 0.009 0.035" type="box"/>
+                    </body> -->
+                    <!-- <geom pos="0.0105 -0.507 1.0515" euler="0 1.57 0" size="0.019 0.053 0.02" type="cylinder"/> -->
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <contact>
+        <!-- 排除base_link和柜门的碰撞 -->
+        <exclude body1="cabinet_base_link" body2="bottom_left_door_link"/>
+        <exclude body1="cabinet_base_link" body2="cabinet_bottom_right_door_link"/>
+
+        <!-- 排除两个柜门之间的碰撞 -->
+        <exclude body1="bottom_left_door_link" body2="cabinet_bottom_right_door_link"/>
+    </contact>
+
+    <actuator>
+        <!-- <motor name="top_left_door_joint_motor" joint="top_left_door_joint" ctrlrange="-1 1" ctrllimited="true" gear="10" />
+        <motor name="top_right_door_joint_motor" joint="top_right_door_joint" ctrlrange="-1 1" ctrllimited="true" gear="10" /> -->
+        <position name="bottom_left_door_joint_motor" joint="cabinet_bottom_left_door_joint" ctrlrange="-3 3" ctrllimited="true" gear="1" />
+        <position name="bottom_right_door_joint_motor" joint="cabinet_bottom_right_door_joint" ctrlrange="-5 5" ctrllimited="true" gear="1" />
+    </actuator>
+</mujoco>

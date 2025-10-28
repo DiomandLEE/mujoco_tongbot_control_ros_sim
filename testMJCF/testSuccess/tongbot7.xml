@@ -1,0 +1,701 @@
+<mujoco model="dingo_kinova_without_gripper">
+    <!-- 测试使用了https://github.com/tud-amr/mobile-manipulator-compliance中的轮子，发现控制它的速度十分困难 -->
+    <compiler angle="radian" meshdir="/home/diamondlee/OCS2_dingo_kinova_temp/OCS2_dingo_kinova_place_test/src/Tongbot_description/Tongbot/include/newUrdfForRealExp/meshes/" />
+    <size njmax="500" nconmax="100" />
+    <asset>
+        <mesh name="base_link_bin" file="base_link_bin.stl" />
+        <mesh name="base_link_kinova" file="base_link.STL" />
+        <mesh name="dingo_base_link" file="omni_chassis.stl" />
+        <mesh name="shoulder_link" file="shoulder_link.STL" />
+        <mesh name="half_arm_1_link" file="half_arm_1_link.STL" />
+        <mesh name="half_arm_2_link" file="half_arm_2_link.STL" />
+        <mesh name="forearm_link" file="forearm_link.STL" />
+        <mesh name="spherical_wrist_1_link" file="spherical_wrist_1_link.STL" />
+        <mesh name="spherical_wrist_2_link" file="spherical_wrist_2_link.STL" />
+        <mesh name="bracelet_with_vision_link" file="bracelet_with_vision_link.STL" />
+        <mesh name="LINK1" file="LINK1.STL" />
+        <mesh name="Empty_Link1" file="Empty_Link1.STL"/>
+        <mesh name="Empty_Link2" file="Empty_Link2.STL"/>
+        <mesh name="Empty_Link3" file="Empty_Link3.STL"/>
+        <mesh name="Empty_Link4" file="Empty_Link4.STL"/>
+        <mesh name="Empty_Link5" file="Empty_Link5.STL"/>
+        <mesh name="Empty_Link6" file="Empty_Link6.STL"/>
+        <mesh name="Empty_Link7" file="Empty_Link7.STL"/>
+        <mesh name="Empty_Link8" file="Empty_Link8.STL"/>
+        <mesh name="Empty_Link9" file="Empty_Link9.STL"/>
+        <mesh name="Empty_Link10" file="Empty_Link10.STL"/>
+        <mesh name="Empty_Link11" file="Empty_Link11.STL"/>
+        <mesh name="Empty_Link12" file="Empty_Link12.STL"/>
+        <mesh name="Empty_Link13" file="Empty_Link13.STL"/>
+        <mesh name="Empty_Link14" file="Empty_Link14.STL"/>
+        <mesh name="Empty_Link15" file="Empty_Link15.STL"/>
+        <mesh name="Empty_Link16" file="Empty_Link16.STL"/>
+        <mesh name="Empty_Link17" file="Empty_Link17.STL"/>
+        <mesh name="Empty_Link18" file="Empty_Link18.STL"/>
+        <mesh name="Empty_Link19" file="Empty_Link19.STL"/>
+        <mesh name="Empty_Link20" file="Empty_Link20.STL"/>
+        <mesh name="Empty_Link21" file="Empty_Link21.STL"/>
+        <mesh name="Empty_Link22" file="Empty_Link22.STL"/>
+        <mesh name="Empty_Link23" file="Empty_Link23.STL"/>
+        <mesh name="Empty_Link24" file="Empty_Link24.STL"/>
+        <mesh name="Empty_Link25" file="Empty_Link25.STL"/>
+        <mesh name="Empty_Link26" file="Empty_Link26.STL"/>
+        <mesh name="Empty_Link27" file="Empty_Link27.STL"/>
+        <mesh name="roller" file="roller.stl"/>
+        <mesh name="wheel_link" file="wheel_link.stl"/>
+        <mesh name="mecanum_wheel" file="mecanum_wheel.stl"/>
+    </asset>
+
+    <!-- 材料定义 -->
+    <asset>
+        <material name="wooden" rgba="0.6 0.4 0.2 1" specular="0.3" shininess="0.5"/>
+        <material name="metal" rgba="0.3 0.3 0.3 1" specular="1.0" shininess="0.9"/>
+        <material name="rubber" rgba="0.8 0.1 0.1 1" specular="0.1" shininess="0.2"/>
+        <material name="plastic" rgba="0.4 0.4 0.8 1" specular="0.5" shininess="0.6"/>
+        <material name="floor" rgba="0.9 0.9 0.9 1" specular="0.1" shininess="0.1"/>
+        <material name="glass" rgba="0.7 0.7 0.9 0.3" specular="0.9" shininess="0.95"/>
+        <material name="concrete" rgba="0.7 0.7 0.7 1" specular="0.1" shininess="0.1"/>
+        <material name="ceramic" rgba="0.9 0.9 0.95 1" specular="0.7" shininess="0.7"/>
+        <material name="chrome" rgba="0.8 0.8 0.9 1" specular="1.0" shininess="0.95"/>
+    </asset>
+
+    <worldbody>
+        <body name="robot" pos="0.0 0.0 0.0">
+            <!-- <geom pos="0 0 0" type="mesh" rgba="0.29804 0.29804 0.29804 1" mesh="base_link_bin" /> -->
+            <!-- LINK1 -->
+            <geom name="LINK1" pos="0.0985 0.0 0.45238" type="mesh" mesh="LINK1" rgba="1 1 1 1"/>
+
+            <!-- <geom name="dingo_base_link" pos="0.0 0 -0.374" type="mesh" rgba="0.968627 0.7098 0.0 1" mesh="dingo_base_link" /> -->
+            <!-- <geom name="base_link_kinova" pos="0.0985 0 0.452378" type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="base_link_kinova" /> -->
+
+            <!-- <geom name="front_left_wheel" pos="0.285 0.2104 -0.4" quat="0.707 0.707 0.0 0.0" type="cylinder" size="0.05 0.025" rgba="0.75294 0.75294 0.75294 1" /> -->
+
+            <!-- for base moving -->
+            <joint axis="1 0 0" damping="10" frictionloss="0.5" name="claw_free_1" pos="0 0 0" type="slide" range="-100 100"/>
+            <joint axis="0 1 0" damping="10" frictionloss="0.5" name="claw_free_2" pos="0 0 0" type="slide" range="-100 100"/>
+            <!-- <joint axis="0 0 1" damping="50" frictionloss="5" name="claw_free_4" pos="0 0 0" type="slide" range="0 0.005"/> -->
+            <joint axis="0 0 1" damping="10" frictionloss="0.2" name="claw_free_3" pos="0 0 0" type="hinge" range="-1.57 1.57"/>
+            <!-- <joint name="D_J_B" type="free" damping="50"/> -->
+
+            <!-- for dingo base -->
+            <body name="dingo_base_link" pos="0.0 0.0 0.014855" >
+                <inertial pos="0 0 0" mass="14.0" diaginertia="0.35498 0.7266 1.0553"/>
+                <geom name="dingo_base_link_visual_only" pos="0.0 0.0 0.0" type="mesh" mesh="dingo_base_link" rgba="0.968627 0.7098 0.0 1" contype="0" conaffinity="0" />
+                <body name="left_front_wheel_link" pos="0.285 0.2104 0.05" quat="-4.32051e-08 0 0 1">
+                    <inertial pos="0 -0.011 0" quat="0.707107 0 0 0.707107" mass="0.25" diaginertia="0.0005 0.00031 0.00031"/>
+                    <joint name="Dingo_0" pos="0 0 0" axis="0 -1 0" frictionloss="1"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wheel_link"/>
+                    <geom type="mesh" mesh="mecanum_wheel"/>
+                    <body name="r1_LF_roller_link" pos="0.006546 -0.0143 0.066466" quat="0.923278 -0.0332387 0.0109338 -0.382534">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r1_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r2_LF_roller_link" pos="0.031483 -0.0143 0.058902" quat="0.68927 -0.364732 -0.604417 -0.162966">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r2_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r3_LF_roller_link" pos="0.051628 -0.0143 0.04237" quat="0.742991 -0.356287 -0.565773 -0.0304195">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r3_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r4_LF_roller_link" pos="0.063912 -0.0143 0.019388" quat="0.788265 -0.367296 -0.483496 0.0998173">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r4_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r5_LF_roller_link" pos="0.066466 -0.0143 -0.006546" quat="0.829388 -0.328403 -0.407652 0.195157">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r5_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r6_LF_roller_link" pos="0.058902 -0.0143 -0.031483" quat="0.869564 -0.239704 -0.339165 0.267147">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r6_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r7_LF_roller_link" pos="0.04237 -0.0143 -0.051628" quat="0.897978 -0.171191 -0.237468 0.328538">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r7_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r8_LF_roller_link" pos="0.019388 -0.0143 -0.063912" quat="0.919963 -0.0708351 -0.0894593 0.37503">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r8_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r9_LF_roller_link" pos="-0.006546 -0.0143 -0.066466" quat="0.923278 0.0332387 0.0109338 0.382534">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r9_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r10_LF_roller_link" pos="-0.031483 -0.0143 -0.058902" quat="0.68927 0.364732 -0.604417 0.162966">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r10_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r11_LF_roller_link" pos="-0.051628 -0.0143 -0.04237" quat="0.742991 0.356287 -0.565773 0.0304195">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r11_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r12_LF_roller_link" pos="-0.063912 -0.0143 -0.019388" quat="0.788265 0.367296 -0.483496 -0.0998173">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r12_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r13_LF_roller_link" pos="-0.066466 -0.0143 0.006546" quat="0.829388 0.328403 -0.407652 -0.195157">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r13_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r14_LF_roller_link" pos="-0.058902 -0.0143 0.031483" quat="0.869564 0.239704 -0.339165 -0.267147">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r14_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r15_LF_roller_link" pos="-0.04237 -0.0143 0.051628" quat="0.897978 0.171191 -0.237468 -0.328538">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r15_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r16_LF_roller_link" pos="-0.019388 -0.0143 0.063912" quat="0.919963 0.0708351 -0.0894593 -0.37503">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r16_LF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                </body>
+                <body name="right_front_wheel_link" pos="0.285 -0.2104 0.05">
+                    <inertial pos="0 -0.011 0" quat="0.707107 0 0 0.707107" mass="0.25" diaginertia="0.0005 0.00031 0.00031"/>
+                    <joint name="Dingo_1" pos="0 0 0" axis="0 1 0" frictionloss="1"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wheel_link"/>
+                    <geom type="mesh" mesh="mecanum_wheel"/>
+                    <body name="r1_RF_roller_link" pos="-0.006546 -0.0143 0.066466" quat="0.923348 -0.0312347 -0.015772 0.382365">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r1_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r2_RF_roller_link" pos="-0.031483 -0.0143 0.058902" quat="0.91262 -0.135919 -0.115839 0.367739">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r2_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r3_RF_roller_link" pos="-0.051628 -0.0143 0.04237" quat="0.89167 -0.201484 -0.248451 0.320313">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r3_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r4_RE_roller_link" pos="-0.063912 -0.0143 0.019388" quat="0.858046 -0.265662 -0.365241 0.244497">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r4_RE_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r5_RF_roller_link" pos="-0.066466 -0.0143 -0.006546" quat="0.814668 -0.352228 -0.429108 0.167683">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r5_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r6_RF_roller_link" pos="-0.058902 -0.0143 -0.031483" quat="0.77072 -0.383656 -0.504982 0.0615824">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r6_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r7_RF_roller_link" pos="-0.04237 -0.0143 -0.051628" quat="0.724037 -0.368972 -0.57817 -0.0731418">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r7_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r8_RF_roller_link" pos="-0.019388 -0.0143 -0.063912" quat="0.679938 -0.334158 -0.622261 -0.197012">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r8_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r9_RF_roller_link" pos="0.006546 -0.0143 -0.066466" quat="0.923348 0.0312347 -0.015772 -0.382365">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r9_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r10_RF_roller_link" pos="0.031483 -0.0143 -0.058902" quat="0.91262 0.135919 -0.115839 -0.367739">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r10_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r11_RF_roller_link" pos="0.051628 -0.0143 -0.04237" quat="0.89167 0.201484 -0.248451 -0.320313">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r11_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r12_RF_roller_link" pos="0.063912 -0.0143 -0.019388" quat="0.858046 0.265662 -0.365241 -0.244497">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r12_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r13_RF_roller_link" pos="0.066466 -0.0143 0.006546" quat="0.814668 0.352228 -0.429108 -0.167683">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r13_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r14_RF_roller_link" pos="0.058902 -0.0143 0.031483" quat="0.77072 0.383656 -0.504982 -0.0615824">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r14_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r15_RF_roller_link" pos="0.04237 -0.0143 0.051628" quat="0.724037 0.368972 -0.57817 0.0731418">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r15_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r16_RF_roller_link" pos="0.019388 -0.0143 0.063912" quat="0.679938 0.334158 -0.622261 0.197012">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r16_RF_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                </body>
+                <body name="left_rear_wheel_link" pos="-0.285 0.2104 0.05" quat="-4.32051e-08 0 0 1">
+                    <inertial pos="0 -0.011 0" quat="0.707107 0 0 0.707107" mass="0.25" diaginertia="0.0005 0.00031 0.00031"/>
+                    <joint name="Dingo_2" pos="0 0 0" axis="0 -1 0" frictionloss="1"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wheel_link"/>
+                    <geom type="mesh" mesh="mecanum_wheel"/>
+                    <body name="r1_LR_roller_link" pos="-0.006546 -0.0143 0.066466" quat="0.923348 -0.0312347 -0.015772 0.382365">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r1_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r2_LR_roller_link" pos="-0.031483 -0.0143 0.058902" quat="0.91262 -0.135919 -0.115839 0.367739">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r2_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r3_LR_roller_link" pos="-0.051628 -0.0143 0.04237" quat="0.89167 -0.201484 -0.248451 0.320313">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r3_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r4_LR_roller_link" pos="-0.063912 -0.0143 0.019388" quat="0.858046 -0.265662 -0.365241 0.244497">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r4_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r5_LR_roller_link" pos="-0.066466 -0.0143 -0.006546" quat="0.814668 -0.352228 -0.429108 0.167683">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r5_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r6_LR_roller_link" pos="-0.058902 -0.0143 -0.031483" quat="0.77072 -0.383656 -0.504982 0.0615824">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r6_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r7_LR_roller_link" pos="-0.04237 -0.0143 -0.051628" quat="0.724037 -0.368972 -0.57817 -0.0731418">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r7_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r8_LR_roller_link" pos="-0.019388 -0.0143 -0.063912" quat="0.679938 -0.334158 -0.622261 -0.197012">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r8_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r9_LR_roller_link" pos="0.006546 -0.0143 -0.066466" quat="0.923348 0.0312347 -0.015772 -0.382365">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r9_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r10_LR_roller_link" pos="0.031483 -0.0143 -0.058902" quat="0.91262 0.135919 -0.115839 -0.367739">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r10_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r11_LR_roller_link" pos="0.051628 -0.0143 -0.04237" quat="0.89167 0.201484 -0.248451 -0.320313">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r11_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r12_LR_roller_link" pos="0.063912 -0.0143 -0.019388" quat="0.858046 0.265662 -0.365241 -0.244497">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r12_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r13_LR_roller_link" pos="0.066466 -0.0143 0.006546" quat="0.814668 0.352228 -0.429108 -0.167683">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r13_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r14_LR_roller_link" pos="0.058902 -0.0143 0.031483" quat="0.77072 0.383656 -0.504982 -0.0615824">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r14_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r15_LR_roller_link" pos="0.04237 -0.0143 0.051628" quat="0.724037 0.368972 -0.57817 0.0731418">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r15_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r16_LR_roller_link" pos="0.019388 -0.0143 0.063912" quat="0.679938 0.334158 -0.622261 0.197012">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r16_LR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                </body>
+                </body>
+                    <body name="right_rear_wheel_link" pos="-0.285 -0.2104 0.05">
+                    <inertial pos="0 -0.011 0" quat="0.707107 0 0 0.707107" mass="0.25" diaginertia="0.0005 0.00031 0.00031"/>
+                    <joint name="Dingo_3" pos="0 0 0" axis="0 1 0" frictionloss="1"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wheel_link"/>
+                    <geom type="mesh" mesh="mecanum_wheel"/>
+                    <body name="r1_RR_roller_link" pos="0.006546 -0.0143 0.066466" quat="0.923278 -0.0332387 0.0109338 -0.382534">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r1_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r2_RR_roller_link" pos="0.031483 -0.0143 0.058902" quat="0.68927 -0.364732 -0.604417 -0.162966">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r2_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r3_RR_roller_link" pos="0.051628 -0.0143 0.04237" quat="0.742991 -0.356287 -0.565773 -0.0304195">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r3_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r4_RR_roller_link" pos="0.063912 -0.0143 0.019388" quat="0.788265 -0.367296 -0.483496 0.0998173">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r4_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r5_RR_roller_link" pos="0.066466 -0.0143 -0.006546" quat="0.829388 -0.328403 -0.407652 0.195157">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r5_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r6_RR_roller_link" pos="0.058902 -0.0143 -0.031483" quat="0.869564 -0.239704 -0.339165 0.267147">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r6_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r7_RR_roller_link" pos="0.04237 -0.0143 -0.051628" quat="0.897978 -0.171191 -0.237468 0.328538">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r7_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r8_RR_roller_link" pos="0.019388 -0.0143 -0.063912" quat="0.919963 -0.0708351 -0.0894593 0.37503">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r8_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r9_RR_roller_link" pos="-0.006546 -0.0143 -0.066466" quat="0.923278 0.0332387 0.0109338 0.382534">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r9_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r10_RR_roller_link" pos="-0.031483 -0.0143 -0.058902" quat="0.68927 0.364732 -0.604417 0.162966">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r10_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r11_RR_roller_link" pos="-0.051628 -0.0143 -0.04237" quat="0.742991 0.356287 -0.565773 0.0304195">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r11_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r12_RR_roller_link" pos="-0.063912 -0.0143 -0.019388" quat="0.788265 0.367296 -0.483496 -0.0998173">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r12_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r13_RR_roller_link" pos="-0.066466 -0.0143 0.006546" quat="0.829388 0.328403 -0.407652 -0.195157">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r13_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r14_RR_roller_link" pos="-0.058902 -0.0143 0.031483" quat="0.869564 0.239704 -0.339165 -0.267147">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r14_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r15_RR_roller_link" pos="-0.04237 -0.0143 0.051628" quat="0.897978 0.171191 -0.237468 -0.328538">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r15_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                    <body name="r16_RR_roller_link" pos="-0.019388 -0.0143 0.063912" quat="0.919963 0.0708351 -0.0894593 -0.37503">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.009" diaginertia="1.257e-06 1.257e-06 3.42e-07"/>
+                        <joint name="r16_RR_roller_joint" pos="0 0 0" axis="0 1 0" frictionloss="0.1"/>
+                        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="roller"/>
+                        <geom type="mesh" mesh="roller"/>
+                    </body>
+                </body>
+            </body>
+
+            <!-- for middle base -->
+            <body name="base_link_middle" pos="0.0 0.0 0.45238" >
+                <inertial pos="0.02155 0.0065255 -0.20099" mass="10.92" fullinertia="0.11951 0.14425 0.22028 0.0012032 -0.00096601 -0.00048712"/>
+                <geom name="base_link_middle" pos="0.0 0.0 0.0" type="mesh" rgba="0.29804 0.29804 0.29804 1" mesh="base_link_bin"/>
+                <!-- Empty_Link1 -->
+                <geom name="Empty_Link1" type="mesh" mesh="Empty_Link1" pos="-0.2515 -0.222 -0.2637" quat = "0.686 0.172 0.686 -0.172" rgba="0.52941 0.54902 0.54902 1"/>
+                <!-- Empty_Link2 -->
+                <geom name="Empty_Link2" type="mesh" mesh="Empty_Link2" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 1 1 1"/>
+                <!-- Empty_Link3 -->
+                <geom name="Empty_Link3" type="mesh" mesh="Empty_Link3" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 1 1 1"/>
+                <!-- Empty_Link4 -->
+                <geom name="Empty_Link4" type="mesh" mesh="Empty_Link4" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link5 -->
+                <geom name="Empty_Link5" type="mesh" mesh="Empty_Link5" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 0 0 1"/>
+                <!-- Empty_Link6 -->
+                <geom name="Empty_Link6" type="mesh" mesh="Empty_Link6" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link7 -->
+                <geom name="Empty_Link7" type="mesh" mesh="Empty_Link7" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="1 0.92941 0.10196 1"/>
+                <!-- Empty_Link8 -->
+                <geom name="Empty_Link8" type="mesh" mesh="Empty_Link8" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link9 -->
+                <geom name="Empty_Link9" type="mesh" mesh="Empty_Link9" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="1 0 0 1"/>
+                <!-- Empty_Link10 -->
+                <geom name="Empty_Link10" type="mesh" mesh="Empty_Link10" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.97647 0.78824 0.78039 1"/>
+                <!-- Empty_Link11 -->
+                <geom name="Empty_Link11" type="mesh" mesh="Empty_Link11" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.75294 0.75294 0.75294 1"/>
+                <!-- Empty_Link12 -->
+                <geom name="Empty_Link12" type="mesh" mesh="Empty_Link12" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.86667 0.86667 0.8902 1"/>
+                <!-- Empty_Link13 -->
+                <geom name="Empty_Link13" type="mesh" mesh="Empty_Link13" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="1 1 1 1"/>
+                <!-- Empty_Link14 -->
+                <geom name="Empty_Link14" type="mesh" mesh="Empty_Link14" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.79216 0.81961 0.93333 1"/>
+                <!-- Empty_Link15 -->
+                <!-- <geom name="Empty_Link15" type="mesh" mesh="Empty_Link15" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link16 -->
+                <!-- <geom name="Empty_Link16" type="mesh" mesh="Empty_Link16" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link17 -->
+                <geom name="Empty_Link17" type="mesh" mesh="Empty_Link17" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="1 1 0 1"/>
+                <!-- Empty_Link18 -->
+                <geom name="Empty_Link18" type="mesh" mesh="Empty_Link18" pos="0.1335 -0.178 -0.251" quat="0.707107 0.707107 0.0 0.0" rgba="0.10196 1 0.18039 1"/>
+                <!-- Empty_Link19 -->
+                <geom name="Empty_Link19" type="mesh" mesh="Empty_Link19" pos="0.1335 -0.178 -0.251" quat="0.707107 0.707107 0.0 0.0" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link20 -->
+                <!-- <geom name="Empty_Link20" type="mesh" mesh="Empty_Link20" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0" rgba="0.85098 0.85098 0.85098 1"/> -->
+                <!-- Empty_Link21 -->
+                <!-- <geom name="Empty_Link21" type="mesh" mesh="Empty_Link21" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link22 -->
+                <geom name="Empty_Link22" type="mesh" mesh="Empty_Link22" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.22353 0.22353 0.22353 1"/>
+                <!-- Empty_Link23 -->
+                <geom name="Empty_Link23" type="mesh" mesh="Empty_Link23" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.054902 0.054902 0.054902 1"/>
+                <!-- Empty_Link24 -->
+                <geom name="Empty_Link24" type="mesh" mesh="Empty_Link24" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.43922 0.43922 0.43922 1"/>
+                <!-- Empty_Link25 -->
+                <geom name="Empty_Link25" type="mesh" mesh="Empty_Link25" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.22353 0.22353 0.22353 1"/>
+                <!-- Empty_Link26 -->
+                <geom name="Empty_Link26" type="mesh" mesh="Empty_Link26" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.054902 0.054902 0.054902 1"/>
+                <!-- Empty_Link27 -->
+                <geom name="Empty_Link27" type="mesh" mesh="Empty_Link27" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.43922 0.43922 0.43922 1"/>
+
+                <!-- battery -->
+                <body name="battery_link1" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0">
+                    <inertial pos="0.00061711 0.0 0.0016178" mass="2.2095" diaginertia="0.0147 0.020544 0.020806"/>
+                    <geom name="battery_link1" pos="0 0 0" type="mesh" mesh="Empty_Link20" rgba="0.85098 0.85098 0.85098 1"/>
+                </body>
+                <body name="battery_link2" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0">
+                    <inertial pos="-0.017783 -0.0023524 -0.016449" mass="1.387" diaginertia="0.0049069 0.0033963 0.0036254"/>
+                    <geom name="battery_link2" pos="0 0 0" type="mesh" mesh="Empty_Link21" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+                <!-- computer -->
+                <body name="computer_link1" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107">
+                    <inertial pos="0 -0.038794 0.10935" mass="1.0873" diaginertia="0.0081253 0.013574 0.019983"/>
+                    <geom name="computer_link1" pos="0 0 0" type="mesh" mesh="Empty_Link15" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+                <body name="computer_link2" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107">
+                    <inertial pos="0.026283 0.093401 0.055286" mass="2.713" diaginertia="0.0056267 0.01296 0.010549"/>
+                    <geom name="computer_link2" pos="0 0 0" type="mesh" mesh="Empty_Link16" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+            </body>
+
+            <!-- for kinova arm -->
+            <body name="base_link_kinva">
+                <!-- <inertial pos="0.0985-0.000648 0.0-0.000166 0.452378+0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755"/> -->
+                <inertial pos="0.097852 -0.000166 0.536865" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755"/>
+                <geom name="base_link_kinova" pos="0.0985 0 0.452378" type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="base_link_kinova" />
+                <body name="shoulder_link" pos="0.0985 0 0.608808" quat="3.67321e-06 -1 0 0">
+                    <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+                    <joint name="joint_1" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" damping="0.1" frictionloss="0.01" />
+                    <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="shoulder_link" />
+                    <body name="half_arm_1_link" pos="0 0.005375 -0.12838" quat="0.707105 0.707108 0 0">
+                        <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+                        <joint name="joint_2" pos="0 0 0" axis="0 0 1" limited="true" range="-2.24 2.24" />
+                        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="half_arm_1_link" />
+                        <body name="half_arm_2_link" pos="0 -0.21038 -0.006375" quat="0.707105 -0.707108 0 0">
+                            <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+                            <joint name="joint_3" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="half_arm_2_link" />
+                            <body name="forearm_link" pos="0 0.006375 -0.21038" quat="0.707105 0.707108 0 0">
+                                <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+                                <joint name="joint_4" pos="0 0 0" axis="0 0 1" limited="true" range="-2.57 2.57" />
+                                <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="forearm_link" />
+                                <body name="spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="0.707105 -0.707108 0 0">
+                                    <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                                    <joint name="joint_5" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                                    <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="spherical_wrist_1_link" />
+                                    <body name="spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="0.707105 0.707108 0 0">
+                                        <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                                        <joint name="joint_6" pos="0 0 0" axis="0 0 1" limited="true" range="-2.09 2.09" />
+                                        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="spherical_wrist_2_link" />
+                                        <body name="bracelet_link" pos="0 -0.10593 -0.00017505" quat="0.707105 -0.707108 0 0">
+                                            <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                                            <joint name="joint_7" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                                            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="bracelet_with_vision_link" />
+
+                                            <!-- <body name="gripper_base" pos="0 0 -0.05" euler="0 0 0">
+                                                <geom type="box" size="0.02 0.02 0.03" rgba="0.2 0.2 0.2 1" material="metal"/>
+
+                                                <body name="left_finger" pos="0 0.025 0">
+                                                    <joint name="left_finger_joint" type="hinge" axis="1 0 0" range="0 1.75" limited="true"/>
+                                                    <geom type="box" size="0.02 0.01 0.03" rgba="0.8 0.1 0.1 1" material="rubber" pos="0 0 -0.05"/>
+                                                </body>
+
+
+                                                <body name="right_finger" pos="0 -0.025 0">
+                                                    <joint name="right_finger_joint" type="hinge" axis="1 0 0" range="0 1.75" limited="true"/>
+                                                    <geom type="box" size="0.02 0.01 0.03" rgba="0.8 0.1 0.1 1" material="rubber" pos="0 0 -0.05"/>
+                                                </body>
+                                            </body> -->
+                                        </body>
+                                    </body>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <option integrator="implicitfast"/>
+
+    <default>
+        <default class="large_actuator">
+            <position kp="1000" kv="100" forcerange="-105 105"/>
+        </default>
+        <default class="small_actuator">
+            <position kp="500" kv="50" forcerange="-52 52"/>
+        </default>
+    </default>
+
+
+    <actuator>
+        <motor name="joint_t1" joint="joint_1" forcerange="-1050 1050"/>
+        <motor name="joint_t2" joint="joint_2" forcerange="-1050 1050"/>
+        <motor name="joint_t3" joint="joint_3" forcerange="-1050 1050"/>
+        <motor name="joint_t4" joint="joint_4" forcerange="-1050 1050"/>
+        <motor name="joint_t5" joint="joint_5" forcerange="-520 520"/>
+        <motor name="joint_t6" joint="joint_6" forcerange="-520 520"/>
+        <motor name="joint_t7" joint="joint_7" forcerange="-520 520"/>
+
+        <!-- <position class="large_actuator" name="joint_p1" joint="joint_1"/>
+        <position class="large_actuator" name="joint_p2" joint="joint_2" ctrlrange="-2.2497294058206907 2.2497294058206907"/>
+        <position class="large_actuator" name="joint_p3" joint="joint_3"/>
+        <position class="large_actuator" name="joint_p4" joint="joint_4" ctrlrange="-2.5795966344476193 2.5795966344476193"/>
+        <position class="small_actuator" name="joint_p5" joint="joint_5"/>
+        <position class="small_actuator" name="joint_p6" joint="joint_6" ctrlrange="-2.0996310901491784 2.0996310901491784"/>
+        <position class="small_actuator" name="joint_p7" joint="joint_7"/> -->
+    </actuator>
+
+    <actuator>
+        <velocity name="velocity_x" joint='claw_free_1' kv="5e3" ctrlrange="-10 10" forcerange="-500000 500000"/>
+        <velocity name="velocity_y" joint='claw_free_2' kv="5e3" ctrlrange="-11 11" forcerange="-500000 500000"/>
+        <velocity name="velocity_yaw" joint='claw_free_3' kv="5e3" ctrlrange="-10 10" forcerange="-500000 500000"/>
+	</actuator>
+
+    <!-- <actuator>
+        <motor name="left_finger_motor" joint="left_finger_joint" forcerange="-100 100"/>
+        <motor name="right_finger_motor" joint="right_finger_joint" forcerange="-100 100"/>
+
+        <position class="large_actuator" name="left_finger_position" joint="left_finger_joint"/>
+        <position class="large_actuator" name="right_finger_position" joint="right_finger_joint"/>
+    </actuator> -->
+
+    <sensor>
+        <jointpos name="Kinova_position_1" joint="joint_1"/>
+        <jointpos name="Kinova_position_2" joint="joint_2"/>
+        <jointpos name="Kinova_position_3" joint="joint_3"/>
+        <jointpos name="Kinova_position_4" joint="joint_4"/>
+        <jointpos name="Kinova_position_5" joint="joint_5"/>
+        <jointpos name="Kinova_position_6" joint="joint_6"/>
+        <jointpos name="Kinova_position_7" joint="joint_7"/>
+
+        <jointvel name="Kinova_velocity_1" joint="joint_1"/>
+        <jointvel name="Kinova_velocity_2" joint="joint_2"/>
+        <jointvel name="Kinova_velocity_3" joint="joint_3"/>
+        <jointvel name="Kinova_velocity_4" joint="joint_4"/>
+        <jointvel name="Kinova_velocity_5" joint="joint_5"/>
+        <jointvel name="Kinova_velocity_6" joint="joint_6"/>
+        <jointvel name="Kinova_velocity_7" joint="joint_7"/>
+
+    </sensor>
+
+    <!-- <keyframe>
+        <key name="home" qpos="0 0 0 0 0.26179939 3.14159265 -2.26892803 0 0.95993109 1.57079633"
+            ctrl="0 0 0 0 0.26179939 3.14159265 -2.26892803 0 0.95993109 1.57079633"/>
+        <key name="retract" qpos="0 0 0 0 -0.34906585 3.14159265 -2.54818071 0 -0.87266463 1.57079633"
+            ctrl="0 0 0 0 -0.34906585 3.14159265 -2.54818071 0 -0.87266463 1.57079633"/>
+    </keyframe> -->
+</mujoco>

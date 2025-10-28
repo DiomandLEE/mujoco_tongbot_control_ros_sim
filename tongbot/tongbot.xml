@@ -1,0 +1,13 @@
+<mujoco model="tongbot">
+    <compiler angle="radian"/>
+    <include file="../tongbot/tongbot_asset.xml"/>
+
+    <worldbody>
+
+        <body pos="0 0 0">
+            <include file="../tongbot/tongbot_body.xml"/>
+        </body>
+
+    </worldbody>
+
+</mujoco>

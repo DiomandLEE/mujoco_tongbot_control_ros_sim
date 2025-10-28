@@ -1,0 +1,69 @@
+<mujocoinclude>
+    <body name="humanoid">
+        <body name="torso" pos="0 0 1.462" childclass="humaniod_body">
+            <inertial pos="0 0 0" mass="1.0" diaginertia="0.05 0.05 0.05"/>
+            <!-- 之前没有上面这行代码，但是在主xml文件添加了inertiafromgeom="auto" inertiagrouprange="4 4"之后，会报错
+            ValueError: Error: mass and inertia of moving bodies must be larger than mjMINVAL
+Element name 'torso', id 98, line 0 所以添加了一个小质量 -->
+            <camera name="back" pos="-3 0 1" xyaxes="0 -1 0 1 0 2" mode="trackcom"/>
+            <camera name="side" pos="0 -3 1" xyaxes="1 0 0 0 1 2" mode="trackcom"/>
+            <!-- 添加xy平移joint -->
+            <joint name="x_translation" type="slide" axis="1 0 0" limited="true" range="-10 10" damping="0" armature="0.01"/>
+            <joint name="y_translation" type="slide" axis="0 1 0" limited="true" range="-10 10" damping="0" armature="0.01"/>
+            <geom name="torso" fromto="0 -.07 0 0 .07 0" size=".07" contype="0" conaffinity="0"/>
+            <geom name="waist_upper" fromto="-.01 -.06 -.14 -.01 .06 -.14" size=".06"/> <!-- 机器人上腰部下降2cm -->
+            <body name="head" pos="0 0 .19">
+                <geom name="head" type="sphere" size=".09"/>
+                <camera name="egocentric" pos=".09 0 0" xyaxes="0 -1 0 .1 0 1" fovy="80"/>
+            </body>
+            <body name="waist_lower" pos="-.01 0 -.27"> <!-- 机器人下腰部下降3cm -->
+                <geom name="waist_lower" fromto="0 -.06 0 0 .06 0" size=".06"/>
+                <body name="pelvis" pos="0 0 -.185"> <!-- 机器人骨盆下降2cm -->
+                    <geom name="butt" fromto="-.02 -.07 0 -.02 .07 0" size=".09"/>
+                    <body name="thigh_right" pos="0 -.1 -.04">
+                        <geom name="thigh_right" fromto="0 0 0 0 .01 -.41" class="thigh"/> <!-- 身高增加16cm，下半身增加13cm，大腿thigh增加7cm，-0.35-> -0.41 -->
+                        <body name="shin_right" pos="0 .01 -.47"> <!-- 由于大腿thigh变长，位置pos下降7cm -->
+                            <geom name="shin_right" class="shin"/>
+                            <body name="foot_right" pos="0 0 -.45"> <!-- 由于小腿shin变长，位置pos下降6cm -->
+                                <geom name="foot1_right" class="foot1"/>
+                                <geom name="foot2_right" class="foot2"/>
+                            </body>
+                        </body>
+                    </body>
+                    <body name="thigh_left" pos="0 .1 -.04">
+                        <geom name="thigh_left" fromto="0 0 0 0 -.01 -.41" class="thigh"/>
+                        <body name="shin_left" pos="0 -.01 -.47">
+                            <geom name="shin_left" fromto="0 0 0 0 0 -.36" class="shin"/>
+                            <body name="foot_left" pos="0 0 -.45">
+                                <geom name="foot1_left" class="foot1"/>
+                                <geom name="foot2_left" class="foot2"/>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+            <!-- fromto是胶囊体capsule的两个端点，欧式距离表示胶囊体的长度 -->
+            <!-- lower_arm的pose参数，比upper_arm的端点xyz方向应该都大0.02m，但是我这里省去了x和y方向的 -->
+            <!-- 由于都没有更改quat，所以xyz方向和主体坐标的xyz是一致的 -->
+            <!-- hand的pose的值是lower_arm末端的|x|+0.01m，|y|，|z|+0.01m，符号和末端的xyz一致 -->
+            <body name="upper_arm_right" pos="0 -.17 .06">
+                <geom name="upper_arm_right" fromto="0 0 0 .0 -.0 -.25" class="arm_upper"/>
+                <body name="lower_arm_right" pos=".0 -.0 -.27">
+                    <geom name="lower_arm_right" fromto=".01 -.01 -.01 .12 .07 -.22" class="arm_lower"/>
+                    <body name="hand_right" pos=".13 .07 -.21">
+                        <geom name="hand_right" zaxis="1 1 1" class="hand"/>
+                    </body>
+                </body>
+            </body>
+            <body name="upper_arm_left" pos="0 .17 .06">
+                <geom name="upper_arm_left" fromto="0 0 0 .0 .0 -.25" class="arm_upper"/>
+                <body name="lower_arm_left" pos=".0 .0 -.27">
+                    <geom name="lower_arm_left" fromto=".01 .01 .01 .12 -.07 -.22" class="arm_lower"/>
+                    <body name="hand_left" pos=".13 -.07 -.21">
+                        <geom name="hand_left" zaxis="1 -1 1" class="hand"/>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </body>
+</mujocoinclude>

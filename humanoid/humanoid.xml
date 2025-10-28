@@ -1,0 +1,14 @@
+<mujoco model="humaniod_scene">
+
+    <compiler angle="radian"/>
+    <include file="../humanoid/humanoid_asset.xml"/>
+
+    <worldbody>
+
+        <body pos="0 0 0">
+            <include file="../humanoid/humanoid_body.xml"/>
+        </body>
+
+    </worldbody>
+
+</mujoco>

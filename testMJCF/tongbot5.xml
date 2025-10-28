@@ -1,0 +1,321 @@
+<mujoco model="dingo_kinova_without_gripper">
+    <!-- 测试了使用https://github.com/JunHeonYoon/mujoco_mecanum的模型，但是发现并不奏效，它的轮子太大了 -->
+    <compiler angle="radian" meshdir="/home/diamondlee/OCS2_dingo_kinova_temp/OCS2_dingo_kinova_place_test/src/Tongbot_description/Tongbot/include/newUrdfForRealExp/meshes/" />
+    <size njmax="500" nconmax="100" />
+    <asset>
+        <mesh name="base_link_bin" file="base_link_bin.stl" />
+        <mesh name="base_link_kinova" file="base_link.STL" />
+        <mesh name="dingo_base_link" file="omni_chassis.stl" />
+        <mesh name="shoulder_link" file="shoulder_link.STL" />
+        <mesh name="half_arm_1_link" file="half_arm_1_link.STL" />
+        <mesh name="half_arm_2_link" file="half_arm_2_link.STL" />
+        <mesh name="forearm_link" file="forearm_link.STL" />
+        <mesh name="spherical_wrist_1_link" file="spherical_wrist_1_link.STL" />
+        <mesh name="spherical_wrist_2_link" file="spherical_wrist_2_link.STL" />
+        <mesh name="bracelet_with_vision_link" file="bracelet_with_vision_link.STL" />
+        <mesh name="LINK1" file="LINK1.STL" />
+        <mesh name="Empty_Link1" file="Empty_Link1.STL"/>
+        <mesh name="Empty_Link2" file="Empty_Link2.STL"/>
+        <mesh name="Empty_Link3" file="Empty_Link3.STL"/>
+        <mesh name="Empty_Link4" file="Empty_Link4.STL"/>
+        <mesh name="Empty_Link5" file="Empty_Link5.STL"/>
+        <mesh name="Empty_Link6" file="Empty_Link6.STL"/>
+        <mesh name="Empty_Link7" file="Empty_Link7.STL"/>
+        <mesh name="Empty_Link8" file="Empty_Link8.STL"/>
+        <mesh name="Empty_Link9" file="Empty_Link9.STL"/>
+        <mesh name="Empty_Link10" file="Empty_Link10.STL"/>
+        <mesh name="Empty_Link11" file="Empty_Link11.STL"/>
+        <mesh name="Empty_Link12" file="Empty_Link12.STL"/>
+        <mesh name="Empty_Link13" file="Empty_Link13.STL"/>
+        <mesh name="Empty_Link14" file="Empty_Link14.STL"/>
+        <mesh name="Empty_Link15" file="Empty_Link15.STL"/>
+        <mesh name="Empty_Link16" file="Empty_Link16.STL"/>
+        <mesh name="Empty_Link17" file="Empty_Link17.STL"/>
+        <mesh name="Empty_Link18" file="Empty_Link18.STL"/>
+        <mesh name="Empty_Link19" file="Empty_Link19.STL"/>
+        <mesh name="Empty_Link20" file="Empty_Link20.STL"/>
+        <mesh name="Empty_Link21" file="Empty_Link21.STL"/>
+        <mesh name="Empty_Link22" file="Empty_Link22.STL"/>
+        <mesh name="Empty_Link23" file="Empty_Link23.STL"/>
+        <mesh name="Empty_Link24" file="Empty_Link24.STL"/>
+        <mesh name="Empty_Link25" file="Empty_Link25.STL"/>
+        <mesh name="Empty_Link26" file="Empty_Link26.STL"/>
+        <mesh name="Empty_Link27" file="Empty_Link27.STL"/>
+        <mesh name="summit_xls_omni_wheel_1" file="omni_wheel_1.stl"/>
+        <mesh name="summit_xls_omni_wheel_2" file="omni_wheel_2.stl"/>
+    </asset>
+    <worldbody>
+        <body name="robot" pos="0.0 0.0 0.0">
+            <!-- <geom pos="0 0 0" type="mesh" rgba="0.29804 0.29804 0.29804 1" mesh="base_link_bin" /> -->
+            <!-- LINK1 -->
+            <!-- <geom name="LINK1" pos="0.0985 0.0 0.45238" type="mesh" mesh="LINK1" rgba="1 1 1 1"/> -->
+
+            <!-- <geom name="dingo_base_link" pos="0.0 0 -0.374" type="mesh" rgba="0.968627 0.7098 0.0 1" mesh="dingo_base_link" /> -->
+            <!-- <geom name="base_link_kinova" pos="0.0985 0 0.452378" type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="base_link_kinova" /> -->
+
+            <!-- <geom name="front_left_wheel" pos="0.285 0.2104 -0.4" quat="0.707 0.707 0.0 0.0" type="cylinder" size="0.05 0.025" rgba="0.75294 0.75294 0.75294 1" /> -->
+
+            <!-- for base moving -->
+            <joint axis="1 0 0" damping="80" frictionloss="5" name="claw_free_1" pos="0 0 0" type="slide" range="-100 100"/>
+            <joint axis="0 1 0" damping="80" frictionloss="5" name="claw_free_2" pos="0 0 0" type="slide" range="-100 100"/>
+            <joint axis="0 0 1" damping="20" frictionloss="2" name="claw_free_3" pos="0 0 0" type="hinge" range="-100 100"/>
+
+            <!-- for dingo base -->
+            <body name="dingo_base_link" pos="0.0 0.0 0.014855" >
+                <inertial pos="0 0 0" mass="14.0" diaginertia="0.35498 0.7266 1.0553"/>
+                <geom name="dingo_base_link" pos="0.0 0.0 0.0" type="mesh" mesh="dingo_base_link" rgba="0.968627 0.7098 0.0 1"/>
+                <body name="front_left_wheel_wheel_intermediate_link" pos="0.285 0.2104 0.035145">
+    <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="6.5" diaginertia="0.0524193 0.0303095 0.0303095" />
+    <joint name="R1_front_left_wheel_wheel_rolling_joint" pos="0 0 0" axis="0 1 0" />
+    <geom size="0.05 0.025" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.2 0.2 0.2 0.5" contype="1" conaffinity="0"/>
+
+
+    <body name="front_left_wheel_roller_0_link" pos="0.017264408263359964 0.0 -0.004625984251968509">
+        <joint name="front_left_wheel_slipping_0_joint" type="hinge" pos="0 0 0" axis="-0.0024790574890281095 0.025 -0.009251968503937018" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_1_link" pos="0.017264408263359968 0.0 0.004625984251968504">
+        <joint name="front_left_wheel_slipping_1_joint" type="hinge" pos="0 0 0" axis="0.0024790574890281025 0.025 -0.009251968503937008" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_2_link" pos="0.012638424011391463 0.0 0.01263842401139146">
+        <joint name="front_left_wheel_slipping_2_joint" type="hinge" pos="0 0 0" axis="0.006772911014908905 0.025 -0.006772911014908905" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_3_link" pos="0.004625984251968506 0.0 0.017264408263359968">
+        <joint name="front_left_wheel_slipping_3_joint" type="hinge" pos="0 0 0" axis="0.00925196850393701 0.025 -0.002479057489028106" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_4_link" pos="-0.004625984251968502 0.0 0.017264408263359968">
+        <joint name="front_left_wheel_slipping_4_joint" type="hinge" pos="0 0 0" axis="0.009251968503937008 0.025 0.0024790574890281025" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_5_link" pos="-0.01263842401139146 0.0 0.012638424011391466">
+        <joint name="front_left_wheel_slipping_5_joint" type="hinge" pos="0 0 0" axis="0.006772911014908907 0.025 0.0067729110149089" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_6_link" pos="-0.017264408263359968 0.0 0.00462598425196851">
+        <joint name="front_left_wheel_slipping_6_joint" type="hinge" pos="0 0 0" axis="0.002479057489028106 0.025 0.009251968503937015" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_7_link" pos="-0.017264408263359968 0.0 -0.004625984251968501">
+        <joint name="front_left_wheel_slipping_7_joint" type="hinge" pos="0 0 0" axis="-0.0024790574890281025 0.025 0.009251968503937006" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_8_link" pos="-0.012638424011391466 0.0 -0.012638424011391456">
+        <joint name="front_left_wheel_slipping_8_joint" type="hinge" pos="0 0 0" axis="-0.006772911014908898 0.025 0.006772911014908905" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_9_link" pos="-0.004625984251968511 0.0 -0.017264408263359964">
+        <joint name="front_left_wheel_slipping_9_joint" type="hinge" pos="0 0 0" axis="-0.009251968503937015 0.025 0.0024790574890281095" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_10_link" pos="0.004625984251968497 0.0 -0.01726440826335997">
+        <joint name="front_left_wheel_slipping_10_joint" type="hinge" pos="0 0 0" axis="-0.009251968503937 0.025 -0.0024790574890280956" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+
+    <body name="front_left_wheel_roller_11_link" pos="0.012638424011391453 0.0 -0.01263842401139147">
+        <joint name="front_left_wheel_slipping_11_joint" type="hinge" pos="0 0 0" axis="-0.006772911014908912 0.025 -0.006772911014908905" damping="0.1" limited="false" actuatorfrclimited="false"/>
+        <inertial pos="0 0 0" quat="0.711549 0.711549 0 0 " mass="0.001" diaginertia="0.00001 0.00001 0.00001" />
+        <geom size="0.025" quat="1 0 0 0" type="sphere" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="0"/>
+    </body>
+</body>
+
+
+
+
+
+                <body name="front_right_wheel" pos="0.285 -0.2104 0.035145" quat="0.707 0.707 0.0 0.0">
+                    <inertial pos="0 0 0" mass="0.4" diaginertia="0.0003234 0.0003234 0.0004901"/>
+                    <geom name="front_right_wheel" pos="0.0 0.0 0.0" type="cylinder" size="0.05 0.025" friction="0.4 0.4 0.4" rgba="0.75294 0.75294 0.75294 1"/>
+                </body>
+                <body name="rear_keft_wheel" pos="-0.285 0.2104 0.035145" quat="0.707 0.707 0.0 0.0">
+                    <inertial pos="0 0 0" mass="0.4" diaginertia="0.0003234 0.0003234 0.0004901"/>
+                    <geom name="rear_keft_wheel" pos="0.0 0.0 0.0" type="cylinder" size="0.05 0.025" friction="0.4 0.4 0.4" rgba="0.75294 0.75294 0.75294 1"/>
+                </body>
+                <body name="rear_right_wheel" pos="-0.285 -0.2104 0.035145" quat="0.707 0.707 0.0 0.0">
+                    <inertial pos="0 0 0" mass="0.4" diaginertia="0.0003234 0.0003234 0.0004901"/>
+                    <geom name="rear_right_wheel" pos="0.0 0.0 0.0" type="cylinder" size="0.05 0.025" friction="0.4 0.4 0.4" rgba="0.75294 0.75294 0.75294 1"/>
+                </body>
+
+            </body>
+
+            <!-- for middle base -->
+            <body name="base_link_middle" pos="0.0 0.0 0.45238" >
+                <inertial pos="0.02155 0.0065255 -0.20099" mass="10.92" fullinertia="0.11951 0.14425 0.22028 0.0012032 -0.00096601 -0.00048712"/>
+                <geom name="base_link_middle" pos="0.0 0.0 0.0" type="mesh" rgba="0.29804 0.29804 0.29804 1" mesh="base_link_bin"/>
+                <!-- Empty_Link1 -->
+                <geom name="Empty_Link1" type="mesh" mesh="Empty_Link1" pos="-0.2515 -0.222 -0.2637" quat = "0.686 0.172 0.686 -0.172" rgba="0.52941 0.54902 0.54902 1"/>
+                <!-- Empty_Link2 -->
+                <geom name="Empty_Link2" type="mesh" mesh="Empty_Link2" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 1 1 1"/>
+                <!-- Empty_Link3 -->
+                <geom name="Empty_Link3" type="mesh" mesh="Empty_Link3" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 1 1 1"/>
+                <!-- Empty_Link4 -->
+                <geom name="Empty_Link4" type="mesh" mesh="Empty_Link4" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link5 -->
+                <geom name="Empty_Link5" type="mesh" mesh="Empty_Link5" pos="0.17411 0.20332 -0.1565" quat="0.705 -0.705 0.048 -0.048" rgba="1 0 0 1"/>
+                <!-- Empty_Link6 -->
+                <geom name="Empty_Link6" type="mesh" mesh="Empty_Link6" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link7 -->
+                <geom name="Empty_Link7" type="mesh" mesh="Empty_Link7" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="1 0.92941 0.10196 1"/>
+                <!-- Empty_Link8 -->
+                <geom name="Empty_Link8" type="mesh" mesh="Empty_Link8" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link9 -->
+                <geom name="Empty_Link9" type="mesh" mesh="Empty_Link9" pos="0.123 -0.1825 -0.157" quat="0.0  0.0 -0.707107 0.707107" rgba="1 0 0 1"/>
+                <!-- Empty_Link10 -->
+                <geom name="Empty_Link10" type="mesh" mesh="Empty_Link10" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.97647 0.78824 0.78039 1"/>
+                <!-- Empty_Link11 -->
+                <geom name="Empty_Link11" type="mesh" mesh="Empty_Link11" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.75294 0.75294 0.75294 1"/>
+                <!-- Empty_Link12 -->
+                <geom name="Empty_Link12" type="mesh" mesh="Empty_Link12" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="0.86667 0.86667 0.8902 1"/>
+                <!-- Empty_Link13 -->
+                <geom name="Empty_Link13" type="mesh" mesh="Empty_Link13" pos="-0.3345 0.0755 -0.059" quat="0.5 -0.5 -0.5 0.5" rgba="1 1 1 1"/>
+                <!-- Empty_Link14 -->
+                <geom name="Empty_Link14" type="mesh" mesh="Empty_Link14" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.79216 0.81961 0.93333 1"/>
+                <!-- Empty_Link15 -->
+                <!-- <geom name="Empty_Link15" type="mesh" mesh="Empty_Link15" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link16 -->
+                <!-- <geom name="Empty_Link16" type="mesh" mesh="Empty_Link16" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link17 -->
+                <geom name="Empty_Link17" type="mesh" mesh="Empty_Link17" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107" rgba="1 1 0 1"/>
+                <!-- Empty_Link18 -->
+                <geom name="Empty_Link18" type="mesh" mesh="Empty_Link18" pos="0.1335 -0.178 -0.251" quat="0.707107 0.707107 0.0 0.0" rgba="0.10196 1 0.18039 1"/>
+                <!-- Empty_Link19 -->
+                <geom name="Empty_Link19" type="mesh" mesh="Empty_Link19" pos="0.1335 -0.178 -0.251" quat="0.707107 0.707107 0.0 0.0" rgba="0.50196 0.50196 0.50196 1"/>
+                <!-- Empty_Link20 -->
+                <!-- <geom name="Empty_Link20" type="mesh" mesh="Empty_Link20" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0" rgba="0.85098 0.85098 0.85098 1"/> -->
+                <!-- Empty_Link21 -->
+                <!-- <geom name="Empty_Link21" type="mesh" mesh="Empty_Link21" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0" rgba="0.25098 0.25098 0.25098 1"/> -->
+                <!-- Empty_Link22 -->
+                <geom name="Empty_Link22" type="mesh" mesh="Empty_Link22" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.22353 0.22353 0.22353 1"/>
+                <!-- Empty_Link23 -->
+                <geom name="Empty_Link23" type="mesh" mesh="Empty_Link23" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.054902 0.054902 0.054902 1"/>
+                <!-- Empty_Link24 -->
+                <geom name="Empty_Link24" type="mesh" mesh="Empty_Link24" pos="-0.27601 -1.1122E-05 -0.374" quat="0.5 0.5 -0.5 -0.5" rgba="0.43922 0.43922 0.43922 1"/>
+                <!-- Empty_Link25 -->
+                <geom name="Empty_Link25" type="mesh" mesh="Empty_Link25" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.22353 0.22353 0.22353 1"/>
+                <!-- Empty_Link26 -->
+                <geom name="Empty_Link26" type="mesh" mesh="Empty_Link26" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.054902 0.054902 0.054902 1"/>
+                <!-- Empty_Link27 -->
+                <geom name="Empty_Link27" type="mesh" mesh="Empty_Link27" pos="0.27601 0 -0.374" quat="0.5 0.5 0.5 0.5" rgba="0.43922 0.43922 0.43922 1"/>
+
+                <!-- battery -->
+                <body name="battery_link1" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0">
+                    <inertial pos="0.00061711 0.0 0.0016178" mass="2.2095" diaginertia="0.0147 0.020544 0.020806"/>
+                    <geom name="battery_link1" pos="0 0 0" type="mesh" mesh="Empty_Link20" rgba="0.85098 0.85098 0.85098 1"/>
+                </body>
+                <body name="battery_link2" pos="-0.1245 0.1495 -0.199" quat="0.0 0.0 -1.0 0.0">
+                    <inertial pos="-0.017783 -0.0023524 -0.016449" mass="1.387" diaginertia="0.0049069 0.0033963 0.0036254"/>
+                    <geom name="battery_link2" pos="0 0 0" type="mesh" mesh="Empty_Link21" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+                <!-- computer -->
+                <body name="computer_link1" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107">
+                    <inertial pos="0 -0.038794 0.10935" mass="1.0873" diaginertia="0.0081253 0.013574 0.019983"/>
+                    <geom name="computer_link1" pos="0 0 0" type="mesh" mesh="Empty_Link15" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+                <body name="computer_link2" pos="-0.185 -0.089 -0.271" quat="0.707107 0.0 0.0 -0.707107">
+                    <inertial pos="0.026283 0.093401 0.055286" mass="2.713" diaginertia="0.0056267 0.01296 0.010549"/>
+                    <geom name="computer_link2" pos="0 0 0" type="mesh" mesh="Empty_Link16" rgba="0.25098 0.25098 0.25098 1"/>
+                </body>
+            </body>
+
+            <!-- for kinova arm -->
+            <body name="base_link_kinva">
+                <!-- <inertial pos="0.0985-0.000648 0.0-0.000166 0.452378+0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755"/> -->
+                <inertial pos="0.097852 -0.000166 0.536865" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755"/>
+                <geom name="base_link_kinova" pos="0.0985 0 0.452378" type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="base_link_kinova" />
+                <body name="shoulder_link" pos="0.0985 0 0.608808" quat="3.67321e-06 -1 0 0">
+                    <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+                    <joint name="joint_1" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                    <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="shoulder_link" />
+                    <body name="half_arm_1_link" pos="0 0.005375 -0.12838" quat="0.707105 0.707108 0 0">
+                        <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+                        <joint name="joint_2" pos="0 0 0" axis="0 0 1" limited="true" range="-2.24 2.24" />
+                        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="half_arm_1_link" />
+                        <body name="half_arm_2_link" pos="0 -0.21038 -0.006375" quat="0.707105 -0.707108 0 0">
+                            <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+                            <joint name="joint_3" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="half_arm_2_link" />
+                            <body name="forearm_link" pos="0 0.006375 -0.21038" quat="0.707105 0.707108 0 0">
+                                <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+                                <joint name="joint_4" pos="0 0 0" axis="0 0 1" limited="true" range="-2.57 2.57" />
+                                <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="forearm_link" />
+                                <body name="spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="0.707105 -0.707108 0 0">
+                                    <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                                    <joint name="joint_5" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                                    <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="spherical_wrist_1_link" />
+                                    <body name="spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="0.707105 0.707108 0 0">
+                                        <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                                        <joint name="joint_6" pos="0 0 0" axis="0 0 1" limited="true" range="-2.09 2.09" />
+                                        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="spherical_wrist_2_link" />
+                                        <body name="bracelet_link" pos="0 -0.10593 -0.00017505" quat="0.707105 -0.707108 0 0">
+                                            <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                                            <joint name="joint_7" pos="0 0 0" axis="0 0 1" limited="true" range="-3.14 3.14" />
+                                            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="bracelet_with_vision_link" />
+                                        </body>
+                                    </body>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <option integrator="implicitfast"/>
+
+    <default>
+        <default class="large_actuator">
+            <position kp="2000" kv="100" forcerange="-105 105"/>
+        </default>
+        <default class="small_actuator">
+            <position kp="500" kv="50" forcerange="-52 52"/>
+        </default>
+    </default>
+
+    <actuator>
+        <velocity joint='claw_free_1' kv="5e3" ctrlrange="-1 1" forcerange="-50 50"/>
+        <velocity joint='claw_free_2' kv="5e3" ctrlrange="-1 1" forcerange="-50 50"/>
+        <velocity joint='claw_free_3' kv="5e3" ctrlrange="-1 1" forcerange="-50 50"/>
+	</actuator>
+
+    <actuator>
+        <position class="large_actuator" name="joint_1" joint="joint_1"/>
+        <position class="large_actuator" name="joint_2" joint="joint_2" ctrlrange="-2.2497294058206907 2.2497294058206907"/>
+        <position class="large_actuator" name="joint_3" joint="joint_3"/>
+        <position class="large_actuator" name="joint_4" joint="joint_4" ctrlrange="-2.5795966344476193 2.5795966344476193"/>
+        <position class="small_actuator" name="joint_5" joint="joint_5"/>
+        <position class="small_actuator" name="joint_6" joint="joint_6" ctrlrange="-2.0996310901491784 2.0996310901491784"/>
+        <position class="small_actuator" name="joint_7" joint="joint_7"/>
+    </actuator>
+
+    <!-- <keyframe>
+        <key name="home" qpos="0 0 0 0 0.26179939 3.14159265 -2.26892803 0 0.95993109 1.57079633"
+            ctrl="0 0 0 0 0.26179939 3.14159265 -2.26892803 0 0.95993109 1.57079633"/>
+        <key name="retract" qpos="0 0 0 0 -0.34906585 3.14159265 -2.54818071 0 -0.87266463 1.57079633"
+            ctrl="0 0 0 0 -0.34906585 3.14159265 -2.54818071 0 -0.87266463 1.57079633"/>
+    </keyframe> -->
+</mujoco>

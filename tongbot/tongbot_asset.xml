@@ -1,0 +1,90 @@
+<mujocoinclude>
+
+    <option integrator="implicitfast"/>
+    <compiler angle="radian"/>  <!-- inertiafromgeom="auto" inertiagrouprange="4 4" -->
+    <!-- <size njmax="50000000" nconmax="1000000" /> -->
+
+    <asset>
+        <mesh name="base_link_bin" file="../meshes/tongbot_meshes/base_link_bin.stl" />
+        <mesh name="base_link_kinova" file="../meshes/tongbot_meshes/base_link.STL" />
+        <mesh name="dingo_base_link" file="../meshes/tongbot_meshes/omni_chassis.stl" />
+        <mesh name="shoulder_link" file="../meshes/tongbot_meshes/shoulder_link.STL" />
+        <mesh name="half_arm_1_link" file="../meshes/tongbot_meshes/half_arm_1_link.STL" />
+        <mesh name="half_arm_2_link" file="../meshes/tongbot_meshes/half_arm_2_link.STL" />
+        <mesh name="forearm_link" file="../meshes/tongbot_meshes/forearm_link.STL" />
+        <mesh name="spherical_wrist_1_link" file="../meshes/tongbot_meshes/spherical_wrist_1_link.STL" />
+        <mesh name="spherical_wrist_2_link" file="../meshes/tongbot_meshes/spherical_wrist_2_link.STL" />
+        <mesh name="bracelet_with_vision_link" file="../meshes/tongbot_meshes/bracelet_with_vision_link.STL" />
+        <mesh name="LINK1" file="../meshes/tongbot_meshes/LINK1.STL" />
+        <mesh name="Empty_Link1" file="../meshes/tongbot_meshes/Empty_Link1.STL"/>
+        <mesh name="Empty_Link2" file="../meshes/tongbot_meshes/Empty_Link2.STL"/>
+        <mesh name="Empty_Link3" file="../meshes/tongbot_meshes/Empty_Link3.STL"/>
+        <mesh name="Empty_Link4" file="../meshes/tongbot_meshes/Empty_Link4.STL"/>
+        <mesh name="Empty_Link5" file="../meshes/tongbot_meshes/Empty_Link5.STL"/>
+        <mesh name="Empty_Link6" file="../meshes/tongbot_meshes/Empty_Link6.STL"/>
+        <mesh name="Empty_Link7" file="../meshes/tongbot_meshes/Empty_Link7.STL"/>
+        <mesh name="Empty_Link8" file="../meshes/tongbot_meshes/Empty_Link8.STL"/>
+        <mesh name="Empty_Link9" file="../meshes/tongbot_meshes/Empty_Link9.STL"/>
+        <mesh name="Empty_Link10" file="../meshes/tongbot_meshes/Empty_Link10.STL"/>
+        <mesh name="Empty_Link11" file="../meshes/tongbot_meshes/Empty_Link11.STL"/>
+        <mesh name="Empty_Link12" file="../meshes/tongbot_meshes/Empty_Link12.STL"/>
+        <mesh name="Empty_Link13" file="../meshes/tongbot_meshes/Empty_Link13.STL"/>
+        <mesh name="Empty_Link14" file="../meshes/tongbot_meshes/Empty_Link14.STL"/>
+        <mesh name="Empty_Link15" file="../meshes/tongbot_meshes/Empty_Link15.STL"/>
+        <mesh name="Empty_Link16" file="../meshes/tongbot_meshes/Empty_Link16.STL"/>
+        <mesh name="Empty_Link17" file="../meshes/tongbot_meshes/Empty_Link17.STL"/>
+        <mesh name="Empty_Link18" file="../meshes/tongbot_meshes/Empty_Link18.STL"/>
+        <mesh name="Empty_Link19" file="../meshes/tongbot_meshes/Empty_Link19.STL"/>
+        <mesh name="Empty_Link20" file="../meshes/tongbot_meshes/Empty_Link20.STL"/>
+        <mesh name="Empty_Link21" file="../meshes/tongbot_meshes/Empty_Link21.STL"/>
+        <mesh name="Empty_Link22" file="../meshes/tongbot_meshes/Empty_Link22.STL"/>
+        <mesh name="Empty_Link23" file="../meshes/tongbot_meshes/Empty_Link23.STL"/>
+        <mesh name="Empty_Link24" file="../meshes/tongbot_meshes/Empty_Link24.STL"/>
+        <mesh name="Empty_Link25" file="../meshes/tongbot_meshes/Empty_Link25.STL"/>
+        <mesh name="Empty_Link26" file="../meshes/tongbot_meshes/Empty_Link26.STL"/>
+        <mesh name="Empty_Link27" file="../meshes/tongbot_meshes/Empty_Link27.STL"/>
+        <mesh name="roller" file="../meshes/tongbot_meshes/roller.stl"/>
+        <mesh name="wheel_link" file="../meshes/tongbot_meshes/wheel_link.stl"/>
+        <mesh name="mecanum_wheel" file="../meshes/tongbot_meshes/mecanum_wheel.stl"/>
+    </asset>
+
+    <actuator>
+        <motor name="joint_t1" joint="joint_1" forcerange="-1050 1050"/>
+        <motor name="joint_t2" joint="joint_2" forcerange="-1050 1050"/>
+        <motor name="joint_t3" joint="joint_3" forcerange="-1050 1050"/>
+        <motor name="joint_t4" joint="joint_4" forcerange="-1050 1050"/>
+        <motor name="joint_t5" joint="joint_5" forcerange="-520 520"/>
+        <motor name="joint_t6" joint="joint_6" forcerange="-520 520"/>
+        <motor name="joint_t7" joint="joint_7" forcerange="-520 520"/>
+    </actuator>
+
+    <actuator>
+        <velocity name="velocity_x" joint='claw_free_1' kv="5e3" ctrlrange="-10 10" forcerange="-500000 500000"/>
+        <velocity name="velocity_y" joint='claw_free_2' kv="5e3" ctrlrange="-11 11" forcerange="-500000 500000"/>
+        <velocity name="velocity_yaw" joint='claw_free_3' kv="5e3" ctrlrange="-10 10" forcerange="-500000 500000"/>
+	</actuator>
+
+    <sensor>
+        <jointpos name="vicon_dingo_x" joint="claw_free_1"/>
+        <jointpos name="vicon_dingo_y" joint="claw_free_2"/>
+        <jointpos name="vicon_dingo_yaw" joint="claw_free_3"/>
+
+        <jointpos name="Kinova_position_1" joint="joint_1"/>
+        <jointpos name="Kinova_position_2" joint="joint_2"/>
+        <jointpos name="Kinova_position_3" joint="joint_3"/>
+        <jointpos name="Kinova_position_4" joint="joint_4"/>
+        <jointpos name="Kinova_position_5" joint="joint_5"/>
+        <jointpos name="Kinova_position_6" joint="joint_6"/>
+        <jointpos name="Kinova_position_7" joint="joint_7"/>
+
+        <jointvel name="Kinova_velocity_1" joint="joint_1"/>
+        <jointvel name="Kinova_velocity_2" joint="joint_2"/>
+        <jointvel name="Kinova_velocity_3" joint="joint_3"/>
+        <jointvel name="Kinova_velocity_4" joint="joint_4"/>
+        <jointvel name="Kinova_velocity_5" joint="joint_5"/>
+        <jointvel name="Kinova_velocity_6" joint="joint_6"/>
+        <jointvel name="Kinova_velocity_7" joint="joint_7"/>
+    </sensor>
+
+
+</mujocoinclude>
